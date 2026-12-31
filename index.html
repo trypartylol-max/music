@@ -39,6 +39,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--acc)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn.main{background:var(--acc);color:#1a0508}
+button.btn{background:none;color:var(--ink);font:600 15px var(--body);cursor:pointer}
 .btn:focus-visible,nav a:focus-visible,.trk a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 svg.wave{width:100%;height:auto;display:block}
 .art{position:relative;display:grid;place-items:center}
@@ -71,6 +72,36 @@ section h2{font-size:clamp(28px,5vw,44px);margin-bottom:28px}
 .contact p{max-width:60ch;font-size:17px}
 .contact .btn{background:#1a0508;color:var(--ink);border-color:#1a0508}
 .contact .btn.ghost{background:none;color:#1a0508}
+.pk .cols{align-items:start}
+.pk .bio p{color:var(--mute);font-size:17px;max-width:62ch;margin:0 0 14px}
+.pk .side{display:grid;gap:16px}
+.pk .card .btns{margin-top:14px}
+.pk .card .btn{min-height:44px;padding:0 18px;font-size:15px}
+.pk ul.facts{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pk ul.facts li{color:var(--mute)}
+.pk ul.facts b{color:var(--ink);font-weight:600}
+.pk .note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.news{background:var(--bg2)}
+.news .cols{align-items:center}
+.news p{color:var(--mute);font-size:17px;max-width:60ch;margin:0}
+.news form{display:flex;gap:10px;flex-wrap:wrap}
+.news input[type=email]{flex:1 1 220px;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--body)}
+.news input[type=email]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.news button{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:#1a0508;font:600 16px var(--body);cursor:pointer}
+.news button:disabled{opacity:.6;cursor:wait}
+.news button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.news .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.news .msg{min-height:1.6em;margin-top:10px;font-weight:600}
+.news .msg.ok{color:var(--acc)}
+.news small{display:block;color:var(--mute);margin-top:6px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--bg2);border:0;padding:0;cursor:pointer;color:var(--ink)}
+.vid img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.vid span{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;text-shadow:0 2px 12px #000}
+.vid:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.vid iframe{width:100%;height:100%;border:0;display:block}
+.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
 footer{padding:28px 0;color:var(--mute);font-size:14px}
 footer a{unicode-bidi:isolate}
 @media(max-width:800px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero .art{order:-1}}
@@ -81,7 +112,7 @@ footer a{unicode-bidi:isolate}
 </head>
 <body>
 <div class="wrap">
-  <nav><b>EL DOVID</b><div class="links"><a href="#hago" data-t="navHago">Qué hago</a><a href="#experiencias" data-t="navExp">Experiencias</a><a href="#musica" data-t="navMusica">Música</a><a href="#contacto" data-t="navContacto">Contacto</a>
+  <nav><b>EL DOVID</b><div class="links"><a href="#hago" data-t="navHago">Qué hago</a><a href="#experiencias" data-t="navExp">Experiencias</a><a href="#musica" data-t="navMusica">Música</a><a href="#envivo" data-t="navLive" id="navLive" hidden>En vivo</a><a href="#presskit" data-t="navPress">Press kit</a><a href="#contacto" data-t="navContacto">Contacto</a>
     <div class="lang"><button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span id="langCode">ES</span></button>
       <ul id="langMenu" hidden>
         <li><button type="button" data-lang="es" lang="es">Español</button></li>
@@ -121,6 +152,42 @@ footer a{unicode-bidi:isolate}
   <div><h2 data-t="setsTitle">DJ sets</h2><div class="list" id="sets"></div></div>
 </div></section>
 
+<section id="envivo" hidden><div class="wrap">
+  <h2 data-t="liveTitle">En vivo</h2>
+  <div class="vids" id="vids"></div>
+  <div class="fotos" id="fotos"></div>
+</div></section>
+
+<section class="pk" id="presskit"><div class="wrap">
+  <h2 data-t="pkTitle">Press kit · Booking</h2>
+  <div class="cols">
+    <div class="bio" id="pkBio"></div>
+    <div class="side">
+      <div class="card"><h3 data-t="pkFastTitle">En corto</h3><ul class="facts" id="pkFacts"></ul></div>
+      <div class="card"><h3 data-t="pkDlTitle">Para descargar</h3>
+        <div class="btns">
+          <a class="btn" id="pkPhoto" download="el-dovid-foto.jpg" href="#" data-t="pkPhoto">Foto</a>
+          <button type="button" class="btn" id="pkCopy" data-t="pkCopy">Copiar bio</button>
+        </div>
+        <p class="note"><span data-t="pkMore">Fotos en alta resolución y rider técnico: pedilos por mail a</span> <a class="mail" href="mailto:hello.shaah.app@gmail.com">hello.shaah.app@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="news" id="newsletter"><div class="wrap cols">
+  <div><h2 data-t="newsTitle">Novedades por mail</h2><p data-t="newsText">Te aviso cuando salga un tema nuevo, un set o una fecha. Pocos mails, solo música.</p></div>
+  <div>
+    <form id="newsForm" novalidate>
+      <label class="hp" aria-hidden="true">Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label>
+      <input type="email" dir="ltr" id="newsEmail" name="email" required autocomplete="email" inputmode="email" placeholder="tu@mail.com" aria-label="Email">
+      <button type="submit" id="newsBtn" data-t="newsBtn">Anotarme</button>
+    </form>
+    <div class="msg" id="newsMsg" role="status" aria-live="polite"></div>
+    <small data-t="newsPriv">Solo uso tu mail para avisarte de música nueva. Para darte de baja, respondé cualquier mail.</small>
+  </div>
+</div></section>
+
 <section class="contact" id="contacto"><div class="wrap">
   <h2 data-t="contactTitle">¿Armamos algo?</h2>
   <p><span data-t="contactText">Fiestas, eventos, música para experiencias inmersivas o una colaboración. Escribime y lo charlamos:</span> <span class="mail">hello.shaah.app@gmail.com</span></p>
@@ -146,6 +213,16 @@ footer a{unicode-bidi:isolate}
       immCta:'Contame tu proyecto',tracksTitle:'Temas',setsTitle:'DJ sets',
       contactTitle:'¿Armamos algo?',contactText:'Fiestas, eventos, música para experiencias inmersivas o una colaboración. Escribime y lo charlamos:',
       mailBtn:'Escribime',footer:'El Dovid · Tel Aviv · música en',
+      navLive:'En vivo',navPress:'Press kit',liveTitle:'En vivo',vidPlay:'Ver video',
+      pkTitle:'Press kit · Booking',pkFastTitle:'En corto',pkDlTitle:'Para descargar',pkPhoto:'Foto',pkCopy:'Copiar bio',pkCopied:'Bio copiada',
+      pkMore:'Fotos en alta resolución y rider técnico: pedilos por mail a',
+      pkBio:['El Dovid es DJ, productor y compositor con base en Tel Aviv. En la cabina se mueve entre el Deep, el Afro, el Organic y el Latin House, con sets que pueden ir del house profundo al techno.',
+        'Produce sus temas en Ableton Live y pincha con Rekordbox. Además toca la guitarra y compone rock en español e inglés, y esa mezcla de caminos se escucha en su música.',
+        'También crea música original para experiencias inmersivas: domos, escape rooms e instalaciones, con paisajes sonoros pensados para cada espacio.'],
+      pkFacts:[['Base','Tel Aviv'],['Estilos','Deep, Afro, Organic y Latin House, techno'],['Formatos','DJ set, temas propios, música para experiencias inmersivas'],['Herramientas','Ableton Live, Rekordbox'],['Idiomas','español, inglés, hebreo']],
+      newsTitle:'Novedades por mail',newsText:'Te aviso cuando salga un tema nuevo, un set o una fecha. Pocos mails, solo música.',
+      newsBtn:'Anotarme',newsPh:'tu@mail.com',newsPriv:'Solo uso tu mail para avisarte de música nueva. Para darte de baja, respondé cualquier mail.',
+      newsSending:'Anotando…',newsOk:'¡Listo! Te anoté.',newsBad:'Revisá el mail, parece que le falta algo.',newsErr:'No se pudo anotar ahora. Probá de nuevo en un rato.',
       play:'▶ Play',close:'■ Cerrar',open:'Escuchar',lang:'Idioma',
       meta:{live:'Set en vivo',more:'Techno y más',world:'World'}},
     en:{title:'El Dovid · music',desc:'El Dovid: DJ, producer and composer in Tel Aviv. Deep, Afro, Organic and Latin House, DJ sets and music for immersive experiences.',
@@ -159,6 +236,16 @@ footer a{unicode-bidi:isolate}
       immCta:'Tell me about your project',tracksTitle:'Tracks',setsTitle:'DJ sets',
       contactTitle:'Shall we make something?',contactText:'Parties, events, music for immersive experiences or a collaboration. Write to me and let’s talk:',
       mailBtn:'Email me',footer:'El Dovid · Tel Aviv · music on',
+      navLive:'Live',navPress:'Press kit',liveTitle:'Live',vidPlay:'Watch video',
+      pkTitle:'Press kit · Booking',pkFastTitle:'At a glance',pkDlTitle:'Downloads',pkPhoto:'Photo',pkCopy:'Copy bio',pkCopied:'Bio copied',
+      pkMore:'High-res photos and technical rider: ask by email at',
+      pkBio:['El Dovid is a DJ, producer and composer based in Tel Aviv. Behind the decks the sound moves between Deep, Afro, Organic and Latin House, with sets that can run from deep house to techno.',
+        'Tracks are produced in Ableton Live and mixed with Rekordbox. Beyond the booth, El Dovid plays guitar and writes rock songs in Spanish and English, and that mix of paths runs through the music.',
+        'El Dovid also creates original music for immersive experiences: domes, escape rooms and installations, with soundscapes built for each space.'],
+      pkFacts:[['Based in','Tel Aviv'],['Styles','Deep, Afro, Organic and Latin House, techno'],['Formats','DJ sets, original tracks, music for immersive experiences'],['Tools','Ableton Live, Rekordbox'],['Languages','Spanish, English, Hebrew']],
+      newsTitle:'News by email',newsText:'I’ll let you know when a new track, set or date comes out. Few emails, only music.',
+      newsBtn:'Sign me up',newsPh:'you@email.com',newsPriv:'Your email is only used to tell you about new music. To unsubscribe, reply to any email.',
+      newsSending:'Signing up…',newsOk:'Done! You’re on the list.',newsBad:'Check your email, something looks off.',newsErr:'Couldn’t sign you up right now. Please try again later.',
       play:'▶ Play',close:'■ Close',open:'Listen',lang:'Language',
       meta:{live:'Live set',more:'Techno and more',world:'World'}},
     he:{title:'El Dovid · מוזיקה',desc:'El Dovid: די־ג׳יי, מפיק ומלחין בתל אביב. דיפ, אפרו, אורגניק ולטין האוס, סטים ומוזיקה לחוויות אימרסיביות.',
@@ -172,6 +259,16 @@ footer a{unicode-bidi:isolate}
       immCta:'ספרו לי על הפרויקט',tracksTitle:'טרקים',setsTitle:'סטים',
       contactTitle:'ניצור משהו ביחד?',contactText:'מסיבות, אירועים, מוזיקה לחוויות אימרסיביות או שיתוף פעולה. כתבו לי ונדבר:',
       mailBtn:'כתבו לי',footer:'El Dovid · תל אביב · מוזיקה ב־',
+      navLive:'הופעות',navPress:'פרס קיט',liveTitle:'הופעות',vidPlay:'צפייה בסרטון',
+      pkTitle:'פרס קיט · הזמנות',pkFastTitle:'בקצרה',pkDlTitle:'להורדה',pkPhoto:'תמונה',pkCopy:'העתקת הביו',pkCopied:'הביו הועתק',
+      pkMore:'תמונות ברזולוציה גבוהה וריידר טכני: אפשר לבקש במייל',
+      pkBio:['El Dovid הוא די־ג׳יי, מפיק ומלחין שפועל מתל אביב. מאחורי העמדה הוא נע בין דיפ, אפרו, אורגניק ולטין האוס, והסטים שלו יכולים לעבור מדיפ האוס ועד טכנו.',
+        'הוא מפיק את הטרקים שלו ב־Ableton Live ומתקלט עם Rekordbox. בנוסף הוא מנגן בגיטרה וכותב רוק בספרדית ובאנגלית, והשילוב הזה נשמע במוזיקה שלו.',
+        'הוא גם יוצר מוזיקה מקורית לחוויות אימרסיביות: כיפות הקרנה, חדרי בריחה ומיצבים, עם נופי סאונד שנבנים לכל חלל.'],
+      pkFacts:[['בסיס','תל אביב'],['סגנונות','דיפ, אפרו, אורגניק ולטין האוס, טכנו'],['פורמטים','סטים, טרקים מקוריים, מוזיקה לחוויות אימרסיביות'],['כלים','Ableton Live, Rekordbox'],['שפות','ספרדית, אנגלית, עברית']],
+      newsTitle:'עדכונים במייל',newsText:'אעדכן כשיוצא טרק חדש, סט או הופעה. מעט מיילים, רק מוזיקה.',
+      newsBtn:'להרשמה',newsPh:'you@email.com',newsPriv:'המייל משמש רק לעדכונים על מוזיקה חדשה. להסרה, אפשר להשיב לכל מייל.',
+      newsSending:'רושמים…',newsOk:'ההרשמה הצליחה!',newsBad:'כדאי לבדוק את המייל, משהו חסר.',newsErr:'לא הצלחנו לרשום כרגע. נסו שוב מאוחר יותר.',
       play:'▶ נגן',close:'■ סגור',open:'להאזנה',lang:'שפה',
       meta:{live:'סט חי',more:'טכנו ועוד',world:'World'}}
   };
@@ -194,6 +291,19 @@ footer a{unicode-bidi:isolate}
     ['YAKIR · DJ Set #2','yak1r-djset-2024-09-16','Techno','2024'],
     ['Marauder · DJ Set #3','01-rec-2024-06-28','more','2024']
   ];
+  // EN VIVO: pegá acá los links de YouTube (pueden ser "no listados"). Si queda vacío, la sección no aparece.
+  const videos=[
+    // 'https://youtu.be/XXXXXXXXXXX',
+  ];
+  // Fotos en vivo: archivos subidos al repo (ej. 'fotos/vivo-1.jpg'). Vacío = no se muestran.
+  const fotos=[
+  ];
+  const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|live\/|embed\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:null)};
+  const vidIds=videos.map(ytId).filter(Boolean);
+  // Newsletter: los mails se guardan en tu Supabase "escritorio", tabla music_suscriptores (la página solo puede agregar, no leer).
+  const NEWS_URL='https://lmqibcpbppaxbggpsdjh.supabase.co/rest/v1/music_suscriptores';
+  const NEWS_KEY='sb_publishable_d5nqNMA1CKtAs7Tl3MBVvA_FxN9cxLY';
+
   // En dafhq.com (o tu hosting) cada tema suena dentro de la página con el reproductor de SoundCloud.
   // En la vista previa de Claude los reproductores externos están bloqueados, así que ahí queda el link.
   const embed=/dafhq\.com$|github\.io$/.test(location.hostname);
@@ -211,6 +321,14 @@ footer a{unicode-bidi:isolate}
     document.getElementById('hagoGrid').innerHTML=d.hago.map(([t,x])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('');
     document.getElementById('tracks').innerHTML=tracks.map(row).join('');
     document.getElementById('sets').innerHTML=sets.map(row).join('');
+    document.getElementById('pkBio').innerHTML=d.pkBio.map(p=>`<p>${esc(p)}</p>`).join('');
+    document.getElementById('pkFacts').innerHTML=d.pkFacts.map(([k,v])=>`<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('');
+    document.getElementById('newsEmail').placeholder=d.newsPh;
+    document.getElementById('newsMsg').textContent='';
+    const live=vidIds.length||fotos.length;
+    document.getElementById('envivo').hidden=!live;document.getElementById('navLive').hidden=!live;
+    document.getElementById('vids').innerHTML=vidIds.map(id=>`<button type="button" class="vid" data-yt="${id}" aria-label="${esc(d.vidPlay)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><span aria-hidden="true">▶</span></button>`).join('');
+    document.getElementById('fotos').innerHTML=fotos.map(f=>`<img loading="lazy" alt="El Dovid" src="${esc(f)}">`).join('');
     document.getElementById('langCode').textContent=L.toUpperCase();
     document.getElementById('langBtn').setAttribute('aria-label',d.lang+': '+L.toUpperCase());
     document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-current',b.dataset.lang===L));
@@ -246,6 +364,39 @@ footer a{unicode-bidi:isolate}
     const t=r.querySelector('h3').textContent,u=encodeURIComponent(base+r.dataset.s);
     r.insertAdjacentHTML('beforeend',`<iframe allow="autoplay" title="${esc(t)}" src="https://w.soundcloud.com/player/?url=${u}&color=%23ff5a36&auto_play=true&visual=false&show_comments=false&hide_related=true&show_teaser=false"></iframe>`);
     b.textContent=T[L].close;
+  });
+
+  // Press kit: la foto para descargar es la misma de la portada
+  document.getElementById('pkPhoto').href=document.querySelector('.art img').src;
+  const copyBtn=document.getElementById('pkCopy');
+  copyBtn.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(T[L].pkBio.join('\n\n'));copyBtn.textContent=T[L].pkCopied;setTimeout(()=>copyBtn.textContent=T[L].pkCopy,2000);}catch(e){}
+  });
+
+  // Videos: se cargan recién al tocar
+  document.getElementById('vids').addEventListener('click',e=>{
+    const b=e.target.closest('[data-yt]');if(!b)return;
+    const f=document.createElement('iframe');
+    f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=T[L].liveTitle;
+    const box=document.createElement('div');box.className='vid';box.appendChild(f);b.replaceWith(box);
+  });
+
+  // Newsletter
+  const form=document.getElementById('newsForm'),em=document.getElementById('newsEmail'),nb=document.getElementById('newsBtn'),msg=document.getElementById('newsMsg');
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(form.elements.web.value)return; // trampa para bots
+    const v=em.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)||v.length>254){msg.className='msg';msg.textContent=T[L].newsBad;em.focus();return;}
+    nb.disabled=true;msg.className='msg';msg.textContent=T[L].newsSending;
+    try{
+      const r=await fetch(NEWS_URL,{method:'POST',headers:{apikey:NEWS_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({email:v,idioma:L})});
+      if(r.ok||r.status===409){msg.className='msg ok';msg.textContent=T[L].newsOk;form.reset();}
+      else if(r.status===400){msg.textContent=T[L].newsBad;}
+      else msg.textContent=T[L].newsErr;
+    }catch(err){msg.textContent=T[L].newsErr;}
+    nb.disabled=false;
   });
 
   const svg=document.getElementById('wave');let bars='';
