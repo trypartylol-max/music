@@ -133,7 +133,7 @@ footer a{unicode-bidi:isolate}
 </head>
 <body>
 <div class="wrap">
-  <nav><b>EL DOVID</b><div class="links"><a href="#hago" data-t="navHago">Qué hago</a><a href="#musica" data-t="navMusica">Música</a><a href="#experiencias" data-t="navExp">Experiencias</a><a href="#envivo" data-t="navLive" id="navLive" hidden>En vivo</a><a href="#presskit" data-t="navPress">Press kit</a><a href="#contacto" data-t="navContacto">Contacto</a></div>
+  <nav><b>EL DOVID</b><div class="links"><a href="#musica" data-t="navMusica">Música</a><a href="#hago" data-t="navHago">Lo que ofrezco</a><a href="#experiencias" data-t="navExp">Experiencias</a><a href="#envivo" data-t="navLive" id="navLive" hidden>En vivo</a><a href="#presskit" data-t="navPress">Press kit</a><a href="#contacto" data-t="navContacto">Contacto</a></div>
     <div class="lang"><button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span id="langCode">ES</span></button>
       <ul id="langMenu" hidden>
         <li><button type="button" data-lang="es" lang="es">Español</button></li>
@@ -157,15 +157,15 @@ footer a{unicode-bidi:isolate}
   </header>
 </div>
 
-<section id="hago"><div class="wrap">
-  <h2 data-t="hagoTitle">Qué hago</h2>
-  <div class="grid" id="hagoGrid"></div>
-</div></section>
 
 
 <section id="musica"><div class="wrap cols">
   <div><h2 data-t="tracksTitle">Temas</h2><div class="list" id="tracks"></div></div>
   <div><h2 data-t="setsTitle">DJ sets</h2><div class="list" id="sets"></div></div>
+</div></section>
+<section id="hago"><div class="wrap">
+  <h2 data-t="hagoTitle">Lo que ofrezco</h2>
+  <div class="grid" id="hagoGrid"></div>
 </div></section>
 <section class="imm" id="experiencias"><div class="wrap cols">
   <h2 data-t="immTitle">Música para experiencias inmersivas</h2>
@@ -224,10 +224,10 @@ footer a{unicode-bidi:isolate}
 {
   const T={
     es:{title:'El Dovid · música',desc:'El Dovid: DJ, productor y compositor en Tel Aviv. Deep, Afro, Organic y Latin House, DJ sets y música para experiencias inmersivas.',
-      navHago:'Qué hago',navExp:'Experiencias',navMusica:'Música',navContacto:'Contacto',
+      navHago:'Lo que ofrezco',navExp:'Experiencias',navMusica:'Música',navContacto:'Contacto',
       sub:'DJ · Productor · Compositor · Tel Aviv',
       bio:'Un artista, muchos caminos. Deep, Afro, Organic y Latin House en la cabina; rock en español e inglés con la guitarra. Produzco en Ableton y pincho con Rekordbox.',
-      listen:'Escuchar',hagoTitle:'Qué hago',
+      listen:'Escuchar',hagoTitle:'Lo que ofrezco',
       hago:[['Producción','Temas propios de Deep, Afro, Organic y Latin House, hechos en Ableton Live.'],['DJ sets','Sets en vivo y grabados, del house profundo al techno.'],['Música para experiencias','Paisajes sonoros a medida para espacios inmersivos y eventos.'],['Guitarra y canciones','Composición y rock en español e inglés.']],
       immTitle:'Música para experiencias inmersivas',
       immText:'Diseño paisajes sonoros a medida para domos, escape rooms, instalaciones y espacios inmersivos: música original que acompaña el recorrido, el ritmo y la emoción de cada sala.',
@@ -247,10 +247,10 @@ footer a{unicode-bidi:isolate}
       play:'▶ Play',close:'■ Cerrar',open:'Escuchar',lang:'Idioma',
       meta:{live:'Set en vivo',more:'Techno y más',world:'World'}},
     en:{title:'El Dovid · music',desc:'El Dovid: DJ, producer and composer in Tel Aviv. Deep, Afro, Organic and Latin House, DJ sets and music for immersive experiences.',
-      navHago:'What I do',navExp:'Experiences',navMusica:'Music',navContacto:'Contact',
+      navHago:'What I offer',navExp:'Experiences',navMusica:'Music',navContacto:'Contact',
       sub:'DJ · Producer · Composer · Tel Aviv',
       bio:'One artist, many paths. Deep, Afro, Organic and Latin House in the booth; rock in Spanish and English on the guitar. I produce in Ableton and DJ with Rekordbox.',
-      listen:'Listen',hagoTitle:'What I do',
+      listen:'Listen',hagoTitle:'What I offer',
       hago:[['Production','Original Deep, Afro, Organic and Latin House tracks, made in Ableton Live.'],['DJ sets','Live and recorded sets, from deep house to techno.'],['Music for experiences','Custom soundscapes for immersive spaces and events.'],['Guitar and songs','Songwriting and rock in Spanish and English.']],
       immTitle:'Music for immersive experiences',
       immText:'I design custom soundscapes for domes, escape rooms, installations and immersive spaces: original music that follows the journey, the pace and the emotion of every room.',
@@ -270,10 +270,10 @@ footer a{unicode-bidi:isolate}
       play:'▶ Play',close:'■ Close',open:'Listen',lang:'Language',
       meta:{live:'Live set',more:'Techno and more',world:'World'}},
     he:{title:'El Dovid · מוזיקה',desc:'El Dovid: די־ג׳יי, מפיק ומלחין בתל אביב. דיפ, אפרו, אורגניק ולטין האוס, סטים ומוזיקה לחוויות אימרסיביות.',
-      navHago:'מה אני עושה',navExp:'חוויות',navMusica:'מוזיקה',navContacto:'צור קשר',
+      navHago:'מה אני מציע',navExp:'חוויות',navMusica:'מוזיקה',navContacto:'צור קשר',
       sub:'די־ג׳יי · מפיק · מלחין · תל אביב',
       bio:'אמן אחד, הרבה דרכים. דיפ, אפרו, אורגניק ולטין האוס מאחורי העמדה; רוק בספרדית ובאנגלית עם הגיטרה. מפיק ב־Ableton ומתקלט עם Rekordbox.',
-      listen:'להאזנה',hagoTitle:'מה אני עושה',
+      listen:'להאזנה',hagoTitle:'מה אני מציע',
       hago:[['הפקה','טרקים מקוריים של דיפ, אפרו, אורגניק ולטין האוס, שנוצרו ב־Ableton Live.'],['סטים','סטים חיים ומוקלטים, מדיפ האוס ועד טכנו.'],['מוזיקה לחוויות','נופי סאונד בהתאמה אישית לחללים אימרסיביים ולאירועים.'],['גיטרה ושירים','כתיבת שירים ורוק בספרדית ובאנגלית.']],
       immTitle:'מוזיקה לחוויות אימרסיביות',
       immText:'אני מעצב נופי סאונד בהתאמה אישית לכיפות הקרנה, חדרי בריחה, מיצבים וחללים אימרסיביים: מוזיקה מקורית שמלווה את המסלול, הקצב והרגש של כל חדר.',
